@@ -1,0 +1,18 @@
+AAD2027 pour Linux
+==================
+
+Installer (pour votre utilisateur, sans mot de passe administrateur) :
+    ./install.sh
+puis lancer AAD2027 depuis le menu des applications, ou avec la commande
+« aad2027 ». Désinstaller : ./install.sh --remove
+
+Sans installer : ./AAD2027/AAD2027
+
+Si l'application ne s'ouvre pas (message « xcb »), installez les
+bibliothèques d'affichage de Qt, par exemple sur Ubuntu / Debian :
+    sudo apt install libxcb-cursor0 libxkbcommon-x11-0 libegl1
+
+----
+AAD2027 for Linux: run ./install.sh (or ./AAD2027/AAD2027 directly).
+If it does not start ("xcb" error): sudo apt install libxcb-cursor0
+libxkbcommon-x11-0 libegl1

@@ -9,7 +9,8 @@ ROOT = Path(SPECPATH).parent
 sys.path.insert(0, str(ROOT))
 from assistant_artistique import __version__  # noqa: E402
 
-ICON = ROOT / "packaging" / "AAD2027.icns"
+ICON = ROOT / "packaging" / "AAD2027.icns"            # macOS
+ICON_WIN = ROOT / "packaging" / "AAD2027.ico"         # Windows
 
 # modèle de détourage IA embarqué s'il a été téléchargé (voir build_macos.sh) ;
 # sinon l'application proposera de le télécharger au premier usage
@@ -33,6 +34,7 @@ exe = EXE(
     name="AAD2027",
     console=False,            # pas de fenêtre de terminal
     argv_emulation=False,     # les fichiers ouverts via le Finder arrivent par QFileOpenEvent
+    icon=str(ICON_WIN) if sys.platform == "win32" and ICON_WIN.exists() else None,
 )
 
 coll = COLLECT(exe, a.binaries, a.datas, name="AAD2027")

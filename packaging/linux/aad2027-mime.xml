@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-aad2027">
+    <comment>Projet AAD2027</comment>
+    <comment xml:lang="en">AAD2027 project</comment>
+    <sub-class-of type="application/zip"/>
+    <glob pattern="*.AAD" case-sensitive="false"/>
+    <glob pattern="*.eatyone"/>
+  </mime-type>
+</mime-info>

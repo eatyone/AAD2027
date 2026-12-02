@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=AAD2027
+GenericName=Assistant artistique pour traceur
+GenericName[en]=Pen plotter art assistant
+Comment=Vectorisation, création et GCODE pour traceur
+Comment[en]=Vectorisation, generative art and GCODE for pen plotters
+Exec=@EXEC@ %F
+Icon=aad2027
+Terminal=false
+Categories=Graphics;VectorGraphics;
+MimeType=application/x-aad2027;image/svg+xml;model/stl;image/png;image/jpeg;
+StartupWMClass=AAD2027

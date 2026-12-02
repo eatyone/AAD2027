@@ -125,11 +125,33 @@ construit `dist/AAD2027.app`, la teste, puis produit
 L'application ne fonctionne que sur les Mac du **même type de processeur** que
 celui qui l'a fabriquée : Apple Silicon (`arm64`) ou Intel (`x86_64`).
 
-**Option 2 — sans Mac, avec GitHub** : mettez le projet dans un dépôt GitHub,
-puis ouvrez l'onglet *Actions* > *Build macOS app* > *Run workflow*. GitHub
-fabrique les deux versions, Apple Silicon et Intel, et les propose en
-téléchargement en bas de la page du « run ». Si vous poussez un tag `v24.1.0`,
-les `.dmg` sont aussi publiés dans une *Release*.
+**Option 2 — sans Mac, avec GitHub** : dans le dépôt
+[eatyone/AAD2027](https://github.com/eatyone/AAD2027), onglet *Actions* >
+*Build apps* > *Run workflow*. GitHub fabrique **toutes les versions** (voir
+ci-dessous) et les propose en téléchargement en bas de la page de l'exécution
+(*Artifacts*). Si vous poussez un tag `v2027.1.0`, elles sont aussi publiées
+dans une *Release*.
+
+## Windows et Linux
+
+Le même bouton *Build apps* (onglet *Actions* de GitHub) fabrique aussi :
+
+| Système | Fichier | Installation |
+|---|---|---|
+| Windows 10/11 (64 bits) | `AAD2027-<version>-windows-x64-setup.exe` | double-clic : menu Démarrer, icône, fichiers `.AAD` associés (sans droits administrateur) |
+| Windows (portable) | `AAD2027-<version>-windows-x64.zip` | dézipper, lancer `AAD2027\AAD2027.exe` |
+| Linux (x86_64) | `AAD2027-<version>-linux-x86_64.tar.gz` | décompresser, `./install.sh` (menu des applications, commande `aad2027`, fichiers `.AAD`) |
+
+Sur sa propre machine : `powershell -ExecutionPolicy Bypass -File
+packaging\build_windows.ps1` (Windows, avec [Inno Setup
+6](https://jrsoftware.org/isdl.php) pour l'installateur) ou `bash
+packaging/build_linux.sh` (Linux). L'icône se régénère avec
+`python packaging/make_icons.py`.
+
+Windows n'étant pas signé, SmartScreen peut afficher « Windows a protégé votre
+ordinateur » : *Informations complémentaires* > *Exécuter quand même*. Sous
+Linux, si l'application ne s'ouvre pas (erreur « xcb ») :
+`sudo apt install libxcb-cursor0 libxkbcommon-x11-0 libegl1`.
 
 ### Partager avec des amis
 
