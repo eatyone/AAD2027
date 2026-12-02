@@ -41,8 +41,14 @@ if (-not (Test-Path $Exe)) { throw "Échec : $Exe introuvable" }
 
 Write-Host "==> Test de l'application construite"
 $env:QT_QPA_PLATFORM = "offscreen"
-$p = Start-Process -FilePath $Exe -ArgumentList "--selftest" -Wait -PassThru -NoNewWindow
-Remove-Item Env:\QT_QPA_PLATFORM
+$env:AAD2027_LOG = Join-Path $Root "dist\selftest.log"
+$p = Start-Process -FilePath $Exe -ArgumentList "--selftest" -PassThru -NoNewWindow
+if (-not $p.WaitForExit(600000)) {          # 10 min au plus
+    Stop-Process -Id $p.Id -Force
+    throw "Le test de l'application ne s'est pas terminé"
+}
+Remove-Item Env:\QT_QPA_PLATFORM, Env:\AAD2027_LOG
+if (Test-Path "dist\selftest.log") { Get-Content "dist\selftest.log"; Remove-Item "dist\selftest.log" }
 if ($p.ExitCode -ne 0) { throw "Le test de l'application a échoué ($($p.ExitCode))" }
 
 Write-Host "==> Version portable (zip)"

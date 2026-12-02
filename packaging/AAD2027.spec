@@ -33,6 +33,7 @@ exe = EXE(
     exclude_binaries=True,
     name="AAD2027",
     console=False,            # pas de fenêtre de terminal
+    disable_windowed_traceback=True,   # pas de boîte d'erreur bloquante (Windows)
     argv_emulation=False,     # les fichiers ouverts via le Finder arrivent par QFileOpenEvent
     icon=str(ICON_WIN) if sys.platform == "win32" and ICON_WIN.exists() else None,
 )

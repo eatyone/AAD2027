@@ -5,7 +5,16 @@ empaquetée sait calculer une spirale, des lignes, un pointillisme, un contour, 
 détourage et une création.
 """
 
+import os
 import sys
+
+# Application sans console (Windows, macOS) : il n'y a pas de sortie standard,
+# un print() ferait planter le programme. On écrit alors dans le vide, ou dans
+# le fichier donné par AAD2027_LOG.
+for _name in ("stdout", "stderr"):
+    if getattr(sys, _name) is None:
+        _log = os.environ.get("AAD2027_LOG")
+        setattr(sys, _name, open(_log if _log else os.devnull, "a", encoding="utf-8"))
 
 
 def selftest() -> int:
