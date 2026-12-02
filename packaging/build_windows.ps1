@@ -7,6 +7,18 @@
 # L'installateur demande Inno Setup 6 (https://jrsoftware.org/isdl.php) ;
 # sans lui, seule la version portable est fabriquée.
 $ErrorActionPreference = "Stop"
+# sur GitHub, chaque erreur devient une annotation lisible dans le résumé
+function Fail($msg) {
+    if ($env:GITHUB_ACTIONS) { Write-Host "::error title=Construction Windows::$msg" }
+    throw $msg
+}
+trap {
+    if ($env:GITHUB_ACTIONS) {
+        $m = ($_ | Out-String) -replace "`r", "" -replace "`n", "%0A"
+        Write-Host "::error title=Construction Windows::$m"
+    }
+    break
+}
 Set-Location (Join-Path $PSScriptRoot "..")
 $Root = Get-Location
 $Python = if ($env:PYTHON) { $env:PYTHON } else { "python" }
@@ -45,11 +57,17 @@ $env:AAD2027_LOG = Join-Path $Root "dist\selftest.log"
 $p = Start-Process -FilePath $Exe -ArgumentList "--selftest" -PassThru -NoNewWindow
 if (-not $p.WaitForExit(600000)) {          # 10 min au plus
     Stop-Process -Id $p.Id -Force
-    throw "Le test de l'application ne s'est pas terminé"
+    $tail = if (Test-Path "dist\selftest.log") { (Get-Content "dist\selftest.log" | Select-Object -Last 25) -join "%0A" } else { "(pas de journal)" }
+    Fail "Le test de l'application ne s'est pas terminé en 10 minutes :%0A$tail"
 }
 Remove-Item Env:\QT_QPA_PLATFORM, Env:\AAD2027_LOG
-if (Test-Path "dist\selftest.log") { Get-Content "dist\selftest.log"; Remove-Item "dist\selftest.log" }
-if ($p.ExitCode -ne 0) { throw "Le test de l'application a échoué ($($p.ExitCode))" }
+$LogText = if (Test-Path "dist\selftest.log") { Get-Content -Raw "dist\selftest.log" } else { "" }
+Remove-Item -ErrorAction SilentlyContinue "dist\selftest.log"
+Write-Host $LogText
+if ($p.ExitCode -ne 0) {
+    $tail = ($LogText -split "`n" | Select-Object -Last 25) -join "%0A"
+    Fail "Le test de l'application a échoué (code $($p.ExitCode)) :%0A$tail"
+}
 
 Write-Host "==> Version portable (zip)"
 $Zip = "dist\AAD2027-$Version-windows-x64.zip"

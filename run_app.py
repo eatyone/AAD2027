@@ -53,7 +53,7 @@ def selftest() -> int:
         assert r.svg_path.name == "sujet_fusion.svg"
         assert c.results["art_cut"].svg_path.name == "sujet_creation_apres_booleen.svg"
         for kind, path, st in c.make_gcode():
-            text = path.read_text()
+            text = path.read_text(encoding="utf-8")
             assert "G21" in text and "M3 S500" in text and "M5" in text
             print(f"ok  GCODE {path.name:<36} {st.summary()}")
         assert r.drawing
@@ -77,7 +77,7 @@ def selftest() -> int:
         svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="80mm" '
                        'viewBox="0 0 100 80"><rect x="10" y="10" width="50" height="40" '
                        'fill="none" stroke="black"/><circle cx="60" cy="45" r="25" '
-                       'fill="none" stroke="black"/></svg>')
+                       'fill="none" stroke="black"/></svg>', encoding="utf-8")
         hs = Session(output_dir=Path(tmp) / "hach")
         hs.open_svg(svg)
         hs.hatcher.toggle(*hs.hatcher.to_page((20, 20)))
@@ -129,8 +129,20 @@ def selftest() -> int:
     return 0
 
 
+def selftest_safe() -> int:
+    """selftest(), avec l'erreur complète écrite dans le journal si ça casse."""
+    try:
+        return selftest()
+    except BaseException:                      # noqa: BLE001 — on veut tout voir
+        import traceback
+        print("selftest ÉCHOUÉ :")
+        traceback.print_exc(file=sys.stdout)
+        sys.stdout.flush()
+        return 1
+
+
 if __name__ == "__main__":
     if "--selftest" in sys.argv:
-        sys.exit(selftest())
+        sys.exit(selftest_safe())
     from assistant_artistique.gui import main
     sys.exit(main())

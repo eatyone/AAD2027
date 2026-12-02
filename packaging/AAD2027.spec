@@ -29,7 +29,8 @@ a = Analysis(
 pyz = PYZ(a.pure)
 
 exe = EXE(
-    pyz, a.scripts, [],
+    pyz, a.scripts,
+    [("X utf8", None, "OPTION")],   # textes en UTF-8 partout (sinon cp1252 sous Windows)
     exclude_binaries=True,
     name="AAD2027",
     console=False,            # pas de fenêtre de terminal

@@ -7,6 +7,12 @@ name: Build apps
 
 on:
   workflow_dispatch:
+    inputs:
+      systems:
+        description: "Systèmes à fabriquer"
+        type: choice
+        default: tous
+        options: [tous, macos, windows, linux]
   push:
     tags: ["v*"]
 
@@ -16,6 +22,7 @@ permissions:
 jobs:
   macos:
     name: macOS (${{ matrix.arch }})
+    if: github.event_name != 'workflow_dispatch' || contains(fromJSON('["tous","macos"]'), inputs.systems)
     strategy:
       fail-fast: false
       matrix:
@@ -54,6 +61,7 @@ jobs:
 
   windows:
     name: Windows (x64)
+    if: github.event_name != 'workflow_dispatch' || contains(fromJSON('["tous","windows"]'), inputs.systems)
     runs-on: windows-2022
     timeout-minutes: 75
     steps:
@@ -86,6 +94,7 @@ jobs:
 
   linux:
     name: Linux (x86_64)
+    if: github.event_name != 'workflow_dispatch' || contains(fromJSON('["tous","linux"]'), inputs.systems)
     runs-on: ubuntu-22.04            # ancienne : l'application marche aussi sur les récentes
     timeout-minutes: 75
     steps:
