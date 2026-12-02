@@ -1,4 +1,4 @@
-# Fabrique AAD2027 pour Windows (64 bits), dans dist\ :
+﻿# Fabrique AAD2027 pour Windows (64 bits), dans dist\ :
 #   AAD2027-<version>-windows-x64-setup.exe   installateur (menu Démarrer, fichiers .AAD)
 #   AAD2027-<version>-windows-x64.zip         version portable (dézipper et lancer)
 #
@@ -55,6 +55,7 @@ Write-Host "==> Test de l'application construite"
 $env:QT_QPA_PLATFORM = "offscreen"
 $env:AAD2027_LOG = Join-Path $Root "dist\selftest.log"
 $p = Start-Process -FilePath $Exe -ArgumentList "--selftest" -PassThru -NoNewWindow
+$null = $p.Handle                     # sans cela, ExitCode reste vide (défaut connu de PowerShell)
 if (-not $p.WaitForExit(600000)) {          # 10 min au plus
     Stop-Process -Id $p.Id -Force
     $tail = if (Test-Path "dist\selftest.log") { (Get-Content "dist\selftest.log" | Select-Object -Last 25) -join "%0A" } else { "(pas de journal)" }
