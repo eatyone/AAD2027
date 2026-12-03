@@ -57,6 +57,8 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          name: AAD2027 ${{ github.ref_name }}
+          body_path: packaging/RELEASE_NOTES.md
           files: dist/*.dmg
 
   windows:
@@ -88,6 +90,8 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          name: AAD2027 ${{ github.ref_name }}
+          body_path: packaging/RELEASE_NOTES.md
           files: |
             dist/*.exe
             dist/*.zip
@@ -127,4 +131,6 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          name: AAD2027 ${{ github.ref_name }}
+          body_path: packaging/RELEASE_NOTES.md
           files: dist/*.tar.gz

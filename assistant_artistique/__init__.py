@@ -2,4 +2,4 @@
 
 APP_NAME = "AAD2027"
 
-__version__ = "24.0.0"
+__version__ = "2027.1.0"
