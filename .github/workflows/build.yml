@@ -1,7 +1,8 @@
 # Fabrique AAD2027 sur les serveurs de GitHub, pour macOS, Windows et Linux.
 # - Lancement manuel : onglet « Actions » > « Build apps » > « Run workflow ».
-# - Ou automatiquement en poussant un tag v… (ex. v2027.1.0) : les fichiers
-#   sont alors joints à une « Release » téléchargeable.
+# - Pour publier une « Release » (page de téléchargement publique) : remplir
+#   « Publier une Release » avec un numéro (ex. v2027.1.0), systèmes « tous ».
+#   Pousser un tag v… fait de même.
 # Les fichiers fabriqués sont en bas de la page de chaque exécution (Artifacts).
 name: Build apps
 
@@ -13,6 +14,10 @@ on:
         type: choice
         default: tous
         options: [tous, macos, windows, linux]
+      release:
+        description: "Publier une Release (ex. v2027.1.0 ; vide = non)"
+        type: string
+        default: ""
   push:
     tags: ["v*"]
 
@@ -54,10 +59,12 @@ jobs:
           name: AAD2027-macos-${{ matrix.arch }}
           path: dist/*.dmg
       - name: Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.release != ''
         uses: softprops/action-gh-release@v2
         with:
-          name: AAD2027 ${{ github.ref_name }}
+          tag_name: ${{ inputs.release || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          name: AAD2027 ${{ inputs.release || github.ref_name }}
           body_path: packaging/RELEASE_NOTES.md
           files: dist/*.dmg
 
@@ -87,10 +94,12 @@ jobs:
             dist/*.exe
             dist/*.zip
       - name: Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.release != ''
         uses: softprops/action-gh-release@v2
         with:
-          name: AAD2027 ${{ github.ref_name }}
+          tag_name: ${{ inputs.release || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          name: AAD2027 ${{ inputs.release || github.ref_name }}
           body_path: packaging/RELEASE_NOTES.md
           files: |
             dist/*.exe
@@ -128,9 +137,11 @@ jobs:
           name: AAD2027-linux-x86_64
           path: dist/*.tar.gz
       - name: Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.release != ''
         uses: softprops/action-gh-release@v2
         with:
-          name: AAD2027 ${{ github.ref_name }}
+          tag_name: ${{ inputs.release || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          name: AAD2027 ${{ inputs.release || github.ref_name }}
           body_path: packaging/RELEASE_NOTES.md
           files: dist/*.tar.gz
